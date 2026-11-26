@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHD Flow Prompt Studio</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#2b3b55;--text:#edf3ff;--muted:#a8b6cc;--gold:#e4bd68;--blue:#75a9ff;--green:#65d6a4}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#08101d,#101c31 60%,#0b1220);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+.wrap{max-width:1050px;margin:auto;padding:24px 16px 60px}.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}.mark{width:48px;height:48px;border:1px solid #8c7547;border-radius:13px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:19px;letter-spacing:-1px}.brand small{display:block;color:var(--muted);letter-spacing:2px;font-size:10px}.brand strong{font-size:17px;letter-spacing:.4px}.hero{margin:10px 0 22px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(27px,5vw,42px);line-height:1.08;margin:7px 0 9px}.hero p{color:var(--muted);margin:0;max-width:700px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:rgba(18,29,48,.94);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 14px 35px #0003}.panel h2{font-size:16px;margin:0 0 14px}.step{color:var(--gold);font-size:10px;letter-spacing:1.6px;font-weight:800;margin-bottom:5px}label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}input[type=text],textarea,select{width:100%;background:#0b1526;border:1px solid #344762;border-radius:10px;padding:11px 12px;color:var(--text);font:inherit;outline:none}textarea{min-height:105px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--blue)}.uploadgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.upload{border:1px dashed #536987;border-radius:13px;padding:12px;background:#0d192b;min-width:0}.upload b{font-size:13px}.upload p{font-size:11px;color:var(--muted);margin:3px 0 9px}.upload input{width:100%;font-size:11px;color:var(--muted)}.preview{height:135px;margin-top:9px;border-radius:9px;background:#17243a;display:grid;place-items:center;overflow:hidden;color:#7789a4;font-size:12px}.preview img{width:100%;height:100%;object-fit:contain}.hint{font-size:11px;color:var(--muted);margin-top:7px}.row{display:flex;gap:9px;flex-wrap:wrap}.duration{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.duration input,.effect input{position:absolute;opacity:0;pointer-events:none}.duration label{margin:0;text-align:center;border:1px solid #344762;border-radius:10px;padding:10px 4px;background:#0b1526;cursor:pointer}.duration input:checked+label{border-color:var(--gold);background:#3a3020;color:#ffe2a2}.effects{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:370px;overflow:auto;padding-right:3px}.effect label{margin:0;border:1px solid #2d405c;border-radius:10px;padding:9px 10px;background:#0d192b;cursor:pointer;font-size:12px;display:flex;gap:8px;align-items:flex-start}.effect input:checked+label{border-color:var(--gold);background:#332b1e;color:#ffe4ae}.num{color:var(--gold);font-size:10px;font-weight:800;min-width:19px}.primary{border:0;border-radius:12px;padding:14px 18px;background:linear-gradient(100deg,#d9b45f,#f0d58d);color:#172033;font-weight:850;font-size:14px;cursor:pointer;width:100%;margin-top:16px}.primary:hover{filter:brightness(1.06)}.secondary{border:1px solid #435875;border-radius:9px;padding:8px 11px;background:#17243a;color:var(--text);font-weight:650;cursor:pointer;font-size:12px}.output{margin-top:17px;display:none}.outputhead{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.shot{border:1px solid #31445f;background:#0b1526;border-radius:13px;padding:13px;margin-top:10px}.shothead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.shothead b{font-size:13px}.shothead span{font-size:11px;color:var(--gold)}.shot textarea{min-height:145px;font-size:12px;line-height:1.55}.note{background:#1b2b42;border-left:3px solid var(--blue);padding:10px 12px;border-radius:8px;color:#c7d5e9;font-size:11px;margin-top:12px}.footer{text-align:center;color:#71839e;font-size:10px;margin-top:22px}.full{grid-column:1/-1}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.wrap{padding:17px 12px 40px}.panel{padding:15px}.preview{height:115px}}
+</style>
+
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="PHD Flow Prompt Studio — bina satu master prompt video iklan untuk Google Flow.">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PHD Flow Studio">
+
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="mark">PHD</div><div><strong>FLOW PROMPT STUDIO</strong><small>PANDUAN HIDUP DIGITAL</small></div></div>
+  
+<div id="pwaInstallArea" style="display:none;margin:0 0 18px;padding:13px 15px;border:1px solid #536987;border-radius:14px;background:#121d30;color:#edf3ff">
+  <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+    <div><strong style="display:block;font-size:13px">Pasang PHD Flow Prompt Studio</strong><span id="pwaInstallHint" style="font-size:11px;color:#a8b6cc">Akses aplikasi terus dari skrin utama atau desktop.</span></div>
+    <button id="pwaInstallButton" class="secondary" type="button">＋ Install App</button>
+  </div>
+</div>
+
+  <div class="hero"><div class="eyebrow">AI VIDEO PROMPT GENERATOR</div><h1>Daripada gambar ke video iklan.</h1><p>Muat naik gambar presenter dan produk, tulis penerangan atau selling points, pilih gaya visual serta durasi. Sistem akan membina satu prompt lengkap yang fokus terus kepada produk untuk Google Flow.</p></div>
+
+  <div class="grid">
+    <section class="panel">
+      <div class="step">01 — VISUAL REFERENCE</div><h2>Muat naik gambar</h2>
+      <div class="uploadgrid">
+        <div class="upload"><b>👤 Host / Presenter</b><p>Wajib. Gambar utama atau individu.</p><input id="hostFile" type="file" accept="image/*"><div class="preview" id="hostPreview">Preview host</div></div>
+        <div class="upload"><b>📦 Product</b><p>Pilihan. Gambar produk / objek.</p><input id="productFile" type="file" accept="image/*"><div class="preview" id="productPreview">Preview produk</div></div>
+      </div>
+      <div class="hint">Jika hanya satu gambar dimuat naik, sistem menganggapnya sebagai host / subjek utama. Imej kekal dalam browser dan tidak dihantar ke mana-mana server.</div>
+      <label for="description">Penerangan / skrip / mesej utama</label>
+      <textarea id="description" placeholder="Contoh: Perkenalkan serum wajah yang membantu melembapkan kulit. Terangkan kelebihan utama, siapa yang sesuai menggunakannya dan ajak penonton klik WhatsApp untuk membuat pesanan."></textarea>
+      <label for="cta">Call to action (pilihan)</label>
+      <input id="cta" type="text" placeholder="Contoh: WhatsApp kami sekarang untuk tempahan">
+    </section>
+
+    <section class="panel">
+      <div class="step">02 — VIDEO DIRECTION</div><h2>Pilih gaya dan durasi</h2>
+      <label for="effectSelect">Jenis video effect (21 pilihan)</label>
+      <select id="effectSelect"></select>
+      <label>Durasi video</label>
+      <div class="duration">
+        <div><input type="radio" name="duration" id="d4" value="4"><label for="d4">4 saat</label></div>
+        <div><input type="radio" name="duration" id="d6" value="6"><label for="d6">6 saat</label></div>
+        <div><input type="radio" name="duration" id="d8" value="8" checked><label for="d8">8 saat</label></div>
+        <div><input type="radio" name="duration" id="d10" value="10"><label for="d10">10 saat</label></div>
+      </div>
+      <label for="language">Bahasa dialog / voice-over</label>
+      <select id="language"><option value="Bahasa Melayu Malaysia">Bahasa Melayu Malaysia</option><option value="English">English</option><option value="No dialogue, visual storytelling only">Tiada dialog — visual sahaja</option></select>
+      <label for="style">Gaya video</label>
+      <select id="style">
+        <option value="Cinematic commercial">Cinematic commercial</option>
+        <option value="UGC / TikTok creator style">UGC / TikTok creator style</option>
+        <option value="Luxury premium advertisement">Luxury premium advertisement</option>
+        <option value="Clean minimalist product showcase">Clean minimalist product showcase</option>
+        <option value="Dynamic energetic social media ad">Dynamic energetic social media ad</option>
+        <option value="Documentary / realistic storytelling">Documentary / realistic storytelling</option>
+        <option value="Futuristic technology aesthetic">Futuristic technology aesthetic</option>
+        <option value="3D motion graphics">3D motion graphics</option>
+        <option value="Lifestyle product commercial">Lifestyle product commercial</option>
+        <option value="News / presenter explainer">News / presenter explainer</option>
+      </select>
+      <label for="mood">Mood video</label>
+      <select id="mood">
+        <option value="Confident and persuasive">Confident &amp; persuasive</option>
+        <option value="Exciting and energetic">Exciting &amp; energetic</option>
+        <option value="Elegant and premium">Elegant &amp; premium</option>
+        <option value="Friendly and approachable">Friendly &amp; approachable</option>
+        <option value="Trustworthy and professional">Trustworthy &amp; professional</option>
+        <option value="Emotional and inspiring">Emotional &amp; inspiring</option>
+        <option value="Playful and fun">Playful &amp; fun</option>
+        <option value="Calm and soothing">Calm &amp; soothing</option>
+        <option value="Mysterious and dramatic">Mysterious &amp; dramatic</option>
+        <option value="Bold and attention-grabbing">Bold &amp; attention-grabbing</option>
+      </select>
+      <button class="primary" id="generate">⚡ GENERATE FLOW PROMPT</button>
+      <div class="hint">Prompt dijana dalam bahasa Inggeris untuk arahan visual yang lebih konsisten. Dialog kekal mengikut bahasa pilihan.</div>
+    </section>
+
+    <section class="panel full output" id="output">
+      <div class="outputhead"><div><div class="step">03 — READY FOR GOOGLE FLOW</div><h2 style="margin:3px 0">Prompt mengikut shot</h2><div class="hint" id="summary"></div></div><button class="secondary" id="copyAll">Salin semua prompt</button></div>
+      <div class="note">Panduan: gunakan gambar host dan product yang sama sebagai visual reference dalam Flow. Jika Flow menyediakan fungsi Ingredients / reference images, masukkan imej yang sama di situ. Prompt ini ialah arahan teks; ia tidak menghantar imej atau menjana video secara automatik.</div>
+      <div id="shots"></div>
+    </section>
+  </div>
+  <div class="footer">PHD FLOW PROMPT STUDIO · PANDUANHIDUPDIGITAL.COM</div>
+</div>
+<script>
+const effectList=[
+["Orbit","Camera makes a smooth 180–360 degree orbit around the subject; keep the face and product readable."],
+["Chat Takeover","A clean messaging interface animates into the scene and takes over the frame, with the host/product remaining the visual anchor."],
+["Frame Escape","The host or product appears inside a framed composition, then breaks beyond the frame into the viewer's space."],
+["Snap Zoom","A fast, controlled snap zoom lands on the most important product or facial detail, with a crisp cinematic ease-out."],
+["Checklist Pop","Three concise benefit points appear one at a time as clean floating checklist graphics; avoid clutter."],
+["Headline Stack","Bold editorial headline layers slide and stack behind or beside the subject, preserving clear subject visibility."],
+["Zoom Portal","Camera pushes through a circular portal or visual opening into a new scene featuring the same subject/product."],
+["Growth Curve","A sleek animated rising curve and minimal data markers build beside the subject to communicate progress or results."],
+["Studio Reveal","Begin with a tight dramatic detail, then pull back to reveal a polished studio/product presentation setup."],
+["B-roll Overlay","Use elegant cutaway overlays of relevant supporting visuals while maintaining continuity with the host and product."],
+["Paper Cutout","Transform the scene into layered paper-cutout shapes with subtle depth, shadows and handcrafted motion."],
+["Dolly Zoom","Create a controlled dolly-zoom perspective shift while keeping the subject stable and recognisable."],
+["Magazine Cover","Compose the host/product like a premium magazine cover with tasteful editorial typography and cover-line space."],
+["Liquid Glass","Introduce flowing translucent liquid-glass shapes and refractive highlights around the subject without obscuring it."],
+["Zoom Through Cut","Use a fast forward camera move through a foreground object to create a seamless match-cut into the next composition."],
+["Green Screen","Present the host as a clean foreground subject while the background changes to a relevant environment; maintain natural edge integration."],
+["Frame Break","The subject or product pushes through and cracks a graphic screen border, creating a dimensional frame-break effect."],
+["Digital Zoom","Use a smooth digital push-in with subtle interface tracking and a precise focus on the key detail."],
+["Phone Mockup","Reveal the content inside a realistic modern smartphone mockup, with a clean camera move and readable screen."],
+["Checklist","A minimal checklist builds line by line beside the subject, with each tick synced to the presentation."],
+["Background Cut","Separate the host/product cleanly from the original background, then place the subject into a new relevant cinematic environment with realistic lighting, shadows and perspective."]
+];
+const effectSelect=document.getElementById('effectSelect');
+effectList.forEach((e,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=`${String(i+1).padStart(2,'0')} — ${e[0]}`;effectSelect.appendChild(option)});
+function preview(fileInput, target){fileInput.addEventListener('change',()=>{const f=fileInput.files[0];if(!f)return;const url=URL.createObjectURL(f);target.innerHTML='';const img=document.createElement('img');img.src=url;target.appendChild(img)})}
+preview(document.getElementById('hostFile'),document.getElementById('hostPreview'));
+preview(document.getElementById('productFile'),document.getElementById('productPreview'));
+function esc(s){return (s||'').trim()}
+function makeShots(){
+ const host=document.getElementById('hostFile').files[0], product=document.getElementById('productFile').files[0];
+ if(!host){alert('Muat naik sekurang-kurangnya satu gambar host / subjek dahulu.');return}
+ const desc=esc(document.getElementById('description').value)||'Create a short engaging introduction that presents the subject clearly.';
+ const cta=esc(document.getElementById('cta').value);
+ const lang=document.getElementById('language').value,duration=Number(document.querySelector('input[name="duration"]:checked').value);
+ const style=document.getElementById('style').value,mood=document.getElementById('mood').value;
+ const idx=Number(document.getElementById('effectSelect').value),effect=effectList[idx];
+ const count=duration===4?1:duration===6?2:duration===8?3:4;
+ const shotDur=duration/count;
+ const beats=[
+  'SHOT 1 — HOOK: Open immediately with a visually striking composition that captures attention in the first moment. Establish the host and the visual concept.',
+  'SHOT 2 — PRESENTATION: Shift attention naturally to the product or central message. Show a clear, appealing product view and natural host interaction.',
+  'SHOT 3 — VALUE: Emphasise the main benefit or message through visual storytelling, expressive movement and a clear focal point.',
+  'SHOT 4 — CLOSE: End with a confident hero shot, memorable composition and a clear invitation to take action.'
+ ];
+ const shotPlan=beats.slice(0,count).map((b,i)=>`${b} (${shotDur} seconds)`).join('\n');
+ const prompt=`Create ONE complete ${duration}-second vertical 9:16 product-focused promotional video. Build one coherent video with a clear opening, product presentation, key selling message and closing call to action. Do not create separate video files.\n\nPRODUCT FIRST: Make the product and its selling points the central focus of the entire video. Show the product clearly, attractively and prominently. Use the uploaded PRODUCT image as the exact visual reference${product?'; preserve its real packaging, label, logo, colours, shape, proportions and distinctive details exactly. Do not redesign, rename or invent product features.':'; follow the product details stated in the content brief. Do not invent packaging, branding, specifications or product claims.'}\n\nPRESENTER REFERENCE: Use the uploaded HOST image only as a visual reference for the presenter when a presenter is needed. Keep the presenter natural and consistent. Do not narrate or describe the presenter as “this man”, “this woman”, “this person”, “this cat” or similar. Do not make the presenter the topic of the video. The presenter supports the product message; the product remains the hero.\n\nVIDEO EFFECT: ${effect[0]}. Apply this effect to enhance the product presentation: ${effect[1]}\n\nVISUAL STYLE: ${style}.\nMOOD: ${mood}.\n\nPRODUCT DESCRIPTION AND SELLING MESSAGE:\n${desc}\n${cta?'CALL TO ACTION: '+cta:'CALL TO ACTION: End with a direct, memorable invitation to enquire or purchase. Do not invent contact details.'}\n\nVIDEO SEQUENCE WITHIN THIS SINGLE VIDEO:\n${shotPlan}\n\nCAMERA AND PRODUCT DIRECTION: Use professional product-advertising cinematography. Prioritise clear product framing, attractive close-ups, useful detail shots, deliberate camera movement, realistic scale, natural lighting and believable interaction. If the presenter appears, have the presenter demonstrate, hold or introduce the product naturally without distracting from it. Apply the selected ${effect[0]} effect as an intentional visual treatment that supports the product story. Keep product appearance, packaging and branding consistent from the first frame to the last.\n\nAUDIO AND LANGUAGE: ${lang==='No dialogue, visual storytelling only'?'No spoken dialogue or voice-over. Use polished product sound design, subtle music and relevant natural sound effects.':'Use natural, clear, persuasive '+lang+' dialogue or voice-over that talks directly about the product, its stated benefits and the call to action. Avoid phrases that merely describe the uploaded image or presenter. Do not add unsupported product claims or lengthy narration.'}\n\nPRODUCTION QUALITY: ${style}, ${mood}, high-end product commercial, realistic lighting and shadows, consistent colour grading, crisp product details, natural motion blur, clean composition, polished transitions, strong product-led opening and memorable product hero ending. Avoid flicker, jitter, warped faces, distorted hands, extra fingers, changing product packaging, misspelled text, fake logos, invented claims, random objects, visual glitches and abrupt unexplained scene changes.\n\nOUTPUT: Exactly ${duration} seconds, vertical 9:16, one finished coherent product-focused video. No collage, storyboard, split screen or multiple separate clips.`;
+ document.getElementById('summary').textContent=`${effect[0]} · ${duration} saat · 1 prompt lengkap · ${product?'Host + Product':'Host sahaja'} · ${style} · ${mood}`;
+ const container=document.getElementById('shots');container.innerHTML='';
+ const card=document.createElement('div');card.className='shot';
+ const head=document.createElement('div');head.className='shothead';
+ head.innerHTML='<b>MASTER PROMPT — FULL VIDEO</b>';
+ const btn=document.createElement('button');btn.className='secondary';btn.textContent='📋 Salin prompt';
+ const ta=document.createElement('textarea');ta.readOnly=true;ta.value=prompt;ta.style.minHeight='330px';
+ btn.onclick=async()=>{try{await navigator.clipboard.writeText(prompt);btn.textContent='Disalin ✓';}catch(e){ta.focus();ta.select();try{document.execCommand('copy');btn.textContent='Disalin ✓';}catch(err){btn.textContent='Pilih & salin';}}};
+ head.appendChild(btn);card.appendChild(head);card.appendChild(ta);container.appendChild(card);
+ document.getElementById('output').style.display='block';
+ document.getElementById('output').scrollIntoView({behavior:'smooth',block:'start'});
+ document.getElementById('copyAll').style.display='none';
+}
+document.getElementById('generate').addEventListener('click',makeShots);
+</script>
+
+<script>
+(() => {
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('PWA service worker:', err)));
+  }
+  const area = document.getElementById('pwaInstallArea');
+  const button = document.getElementById('pwaInstallButton');
+  const hint = document.getElementById('pwaInstallHint');
+  let installPrompt = null;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (isStandalone) return;
+  area.style.display = 'block';
+  if (isIOS) {
+    hint.textContent = 'Pada iPhone/iPad: buka menggunakan Safari, tekan Share, kemudian Add to Home Screen.';
+    button.textContent = 'Cara Install';
+    button.addEventListener('click', () => alert('Cara install pada iPhone/iPad:\n1. Buka link ini menggunakan Safari.\n2. Tekan butang Share.\n3. Pilih Add to Home Screen.\n4. Tekan Add.'));
+  } else {
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault(); installPrompt = event; area.style.display = 'block';
+    });
+    button.addEventListener('click', async () => {
+      if (!installPrompt) {
+        alert('Jika butang Install belum tersedia, buka menu browser dan pilih Install app atau Add to Home Screen. Pastikan laman dibuka melalui HTTPS.');
+        return;
+      }
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt = null;
+    });
+    window.addEventListener('appinstalled', () => { area.style.display = 'none'; });
+  }
+})();
+</script>
+
+</body></html>
